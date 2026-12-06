@@ -1,0 +1,8 @@
+node_modules/
+.expo/
+.env
+.env.*
+google-services.json
+android/
+ios/
+!.env.example

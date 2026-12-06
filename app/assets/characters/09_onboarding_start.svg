@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="220" viewBox="0 0 256 220" role="img" aria-label="race-ready car buddy CheckInClub">
+    <style>
+      svg { overflow: visible; }
+      .car { transform-origin: 128px 118px; animation: revEngine 0.55s ease-in-out infinite; }
+      .shadow { transform-origin: 128px 178px; animation: shadowPulse 0.55s ease-in-out infinite; opacity:.22; }
+      .wheel { transform-origin: center; animation: spinWheel 0.4s linear infinite; }
+      .eyeGlow { animation: blink 3.2s infinite; transform-origin:center; }
+      .flag { transform-origin: 220px 35px; animation: flagWave 0.6s ease-in-out infinite alternate; }
+      .exhaust1 { animation: puff 1.2s ease-in-out infinite; }
+      .exhaust2 { animation: puff 1.2s ease-in-out infinite 0.4s; }
+      .exhaust3 { animation: puff 1.2s ease-in-out infinite 0.8s; }
+      .speedLine { animation: speedZoom 0.5s linear infinite; }
+      .groundDust { animation: dustSlide 0.5s ease-in-out infinite alternate; }
+      @keyframes revEngine { 0%,100%{transform:translateX(0) rotate(0) scaleY(1)} 20%{transform:translateX(-2px) rotate(-1.5deg) scaleY(1.01)} 50%{transform:translateX(2.5px) rotate(1.2deg) scaleY(.99)} 80%{transform:translateX(-1px) rotate(-.5deg)} }
+      @keyframes flagWave { from{transform:rotate(-10deg) skewX(-5deg)} to{transform:rotate(10deg) skewX(5deg)} }
+      @keyframes puff { 0%{opacity:0; transform:translate(0,0) scale(.4)} 40%{opacity:.7} 100%{opacity:0; transform:translate(-28px,-10px) scale(1.6)} }
+      @keyframes speedZoom { 0%{opacity:0; transform:translateX(0)} 30%{opacity:.8} 100%{opacity:0; transform:translateX(-30px)} }
+      @keyframes spinWheel { to{transform:rotate(360deg)} }
+      @keyframes shadowPulse { 0%,100%{transform:scaleX(1)} 50%{transform:scaleX(.9); opacity:.16} }
+      @keyframes blink { 0%,92%,100%{transform:scaleY(1)} 95%{transform:scaleY(.1)} }
+      @keyframes dustSlide { from{transform:translateX(0); opacity:.5} to{transform:translateX(-14px); opacity:.85} }
+    </style>
+    <defs>
+      <linearGradient id="body" x1="60" y1="62" x2="200" y2="160" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#ff7bb4"/><stop offset=".48" stop-color="#ff4f9c"/><stop offset="1" stop-color="#e33184"/>
+      </linearGradient>
+      <linearGradient id="glass" x1="99" y1="57" x2="158" y2="102"><stop stop-color="#dcfbff"/><stop offset="1" stop-color="#4fc2e9"/></linearGradient>
+      <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#803b63" flood-opacity=".28"/></filter>
+    </defs>
+
+    <ellipse class="shadow" cx="128" cy="181" rx="72" ry="13" fill="#55263d"/>
+
+    <g class="flag">
+      <line x1="218" y1="30" x2="218" y2="80" stroke="#34394b" stroke-width="3.5" stroke-linecap="round"/>
+      <rect x="218" y="28" width="10" height="7" fill="#34394b"/>
+      <rect x="228" y="28" width="10" height="7" fill="#fff"/>
+      <rect x="238" y="28" width="8" height="7" fill="#34394b"/>
+      <rect x="218" y="35" width="10" height="7" fill="#fff"/>
+      <rect x="228" y="35" width="10" height="7" fill="#34394b"/>
+      <rect x="238" y="35" width="8" height="7" fill="#fff"/>
+      <rect x="218" y="42" width="10" height="6" fill="#34394b"/>
+      <rect x="228" y="42" width="10" height="6" fill="#fff"/>
+      <rect x="238" y="42" width="8" height="6" fill="#34394b"/>
+    </g>
+
+    <g class="speedLine">
+      <line x1="10" y1="118" x2="44" y2="118" stroke="#ff99c9" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+      <line x1="4" y1="130" x2="34" y2="130" stroke="#ff99c9" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+      <line x1="12" y1="108" x2="38" y2="108" stroke="#ffc1dc" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+    </g>
+
+    <g class="exhaust1"><circle cx="46" cy="152" r="7" fill="#e0e0e0" opacity=".6"/></g>
+    <g class="exhaust2"><circle cx="38" cy="148" r="9" fill="#d5d5d5" opacity=".5"/></g>
+    <g class="exhaust3"><circle cx="30" cy="155" r="6" fill="#cecece" opacity=".4"/></g>
+
+    <g class="car" filter="url(#soft)">
+      <path d="M48 130c3-26 19-48 42-58l18-22c5-6 13-10 22-10h31c8 0 15 5 19 12l15 27c13 5 23 15 27 30l5 21c2 9-5 18-14 18H63c-10 0-17-8-15-18z" fill="url(#body)" stroke="#b91f69" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M107 59h51c6 0 11 4 14 9l11 24H89l18-33z" fill="url(#glass)" stroke="#315e7a" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M126 61v31" stroke="#315e7a" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+      <rect x="78" y="106" width="101" height="32" rx="14" fill="#fff4f9" stroke="#9f235f" stroke-width="4"/>
+
+      <path d="M97 112 l22 4" stroke="#202b3d" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M163 112 l-22 4" stroke="#202b3d" stroke-width="3.5" stroke-linecap="round"/>
+
+      <circle class="eyeGlow" cx="107" cy="122" r="9" fill="#202b3d"/>
+      <circle class="eyeGlow" cx="151" cy="122" r="9" fill="#202b3d"/>
+      <circle cx="104" cy="119" r="2.6" fill="#fff"/>
+      <circle cx="148" cy="119" r="2.6" fill="#fff"/>
+
+      <path d="M113 130 Q128 138 143 130" fill="none" stroke="#202b3d" stroke-width="5" stroke-linecap="round"/>
+
+      <circle class="wheel" cx="82" cy="149" r="20" fill="#2d3340"/>
+      <circle class="wheel" cx="180" cy="149" r="20" fill="#2d3340"/>
+      <circle cx="82" cy="149" r="10" fill="#f5e7b8" stroke="#af8f42" stroke-width="3"/>
+      <circle cx="180" cy="149" r="10" fill="#f5e7b8" stroke="#af8f42" stroke-width="3"/>
+      <path d="M55 111l-23-10 11 25" fill="#ff7bb4" stroke="#b91f69" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M202 103l24-13-6 27" fill="#ff7bb4" stroke="#b91f69" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="54" y="134" width="20" height="8" rx="4" fill="#ffe869"/>
+      <rect x="189" y="134" width="21" height="8" rx="4" fill="#ffe869"/>
+
+      <g class="groundDust" opacity=".85">
+        <path d="M18 162c16 5 34 6 50 1" fill="none" stroke="#ffc1dc" stroke-width="5" stroke-linecap="round"/>
+        <path d="M168 165c18 5 38 4 54-1" fill="none" stroke="#ffc1dc" stroke-width="5" stroke-linecap="round"/>
+      </g>
+    </g>
+</svg>

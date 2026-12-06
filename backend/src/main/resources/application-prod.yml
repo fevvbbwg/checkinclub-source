@@ -1,0 +1,92 @@
+# 운영(학교 OpenStack) 프로파일 — 값은 모두 환경변수로 주입한다. (deploy/.env.example 참고)
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+    open-in-view: false
+
+  jackson:
+    time-zone: Asia/Seoul
+
+server:
+  # 프록시 없이 바로 공개하므로, 외부에서 보낸 X-Forwarded-* 헤더를 믿지 않는다 (Tomcat은 내부망 프록시만 신뢰).
+  forward-headers-strategy: native
+  error:
+    include-message: never
+    include-stacktrace: never
+
+# API 문서(Swagger)는 운영에서 끈다. 발표 시연 때만 SWAGGER_ENABLED=true 로 켠다.
+springdoc:
+  api-docs:
+    enabled: ${SWAGGER_ENABLED}
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED}
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration-ms: ${JWT_EXPIRATION_MS}
+  refresh-token-expiration: ${JWT_REFRESH_EXPIRATION_MS}
+
+file:
+  storage: ${FILE_STORAGE}
+  upload-dir: ${FILE_UPLOAD_DIR}
+
+minio:
+  endpoint: ${MINIO_ENDPOINT}
+  public-endpoint: ${MINIO_PUBLIC_ENDPOINT}
+  bucket: ${MINIO_BUCKET}
+  accessKey: ${MINIO_ACCESS_KEY}
+  secretKey: ${MINIO_SECRET_KEY}
+
+cors:
+  # 필수: 웹·관리자 주소만 쉼표로 나열 ("*" 금지). 비워 두면 서버가 켜지지 않는다.
+  allowed-origins: ${CORS_ALLOWED_ORIGINS}
+
+app:
+  oauth2:
+    redirect-uri: ${OAUTH2_APP_REDIRECT_URI}
+
+google:
+  calendar:
+    redirect-uri: ${GOOGLE_CALENDAR_REDIRECT_URI}
+    app-redirect-uri: ${GOOGLE_CALENDAR_APP_REDIRECT_URI}
+
+groq:
+  api:
+    key: ${GROQ_API_KEY}
+    url: https://api.groq.com/openai/v1/chat/completions
+    model: ${GROQ_MODEL}
+
+ollama:
+  api:
+    url: ${OLLAMA_URL}
+  model: ${OLLAMA_MODEL}
+
+tigris:
+  api:
+    key: ${TIGRIS_API_KEY}
+
+admin:
+  bootstrap:
+    password: ${ADMIN_BOOTSTRAP_PASSWORD}
+
+logging:
+  level:
+    root: info
+    org.hibernate.SQL: warn
+    com.checkinclub: info
+

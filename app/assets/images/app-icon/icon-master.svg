@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect width="1024" height="1024" fill="#F4EDDF"/>
+  <defs>
+    <radialGradient id="red" cx="0" cy="-0.08" r="1.22">
+      <stop offset="0" stop-color="#FF3048" stop-opacity="0.72"/>
+      <stop offset="0.58" stop-color="#FF3048" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blue" cx="0" cy="1.02" r="1.32">
+      <stop offset="0" stop-color="#5B90D8" stop-opacity="0.82"/>
+      <stop offset="0.64" stop-color="#5B90D8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ivory" cx="0.86" cy="0.06" r="0.92">
+      <stop offset="0" stop-color="#FBF6EA" stop-opacity="0.82"/>
+      <stop offset="0.62" stop-color="#FBF6EA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sand" cx="0.78" cy="1.10" r="0.90">
+      <stop offset="0" stop-color="#E8D6BC" stop-opacity="0.7"/>
+      <stop offset="0.56" stop-color="#E8D6BC" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="tile"><rect width="1024" height="1024"/></clipPath>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#sand)"/>
+  <rect width="1024" height="1024" fill="url(#ivory)"/>
+  <rect width="1024" height="1024" fill="url(#blue)"/>
+  <rect width="1024" height="1024" fill="url(#red)"/><g clip-path="url(#tile)"><g transform="translate(512,512) rotate(-14) scale(1.18) translate(-512,-512)"><rect x="156" y="96" width="66" height="1024" fill="#FF3048"/><rect x="222" y="150" width="678" height="452" fill="#FBF6EA"/><rect x="222" y="150" width="113" height="113" fill="#FF3048"/><rect x="222" y="376" width="113" height="113" fill="#FF3048"/><rect x="335" y="263" width="113" height="113" fill="#FF3048"/><rect x="335" y="489" width="113" height="113" fill="#FF3048"/><rect x="448" y="150" width="113" height="113" fill="#FF3048"/><rect x="448" y="376" width="113" height="113" fill="#FF3048"/><rect x="561" y="263" width="113" height="113" fill="#FF3048"/><rect x="561" y="489" width="113" height="113" fill="#FF3048"/><rect x="674" y="150" width="113" height="113" fill="#FF3048"/><rect x="674" y="376" width="113" height="113" fill="#FF3048"/><rect x="787" y="263" width="113" height="113" fill="#FF3048"/><rect x="787" y="489" width="113" height="113" fill="#FF3048"/></g><g transform="translate(598,790) scale(1.26) translate(-598,-820)"><rect x="468" y="656" width="260" height="128" rx="14" fill="#241E19"/><rect x="502" y="686" width="192" height="74" rx="10" fill="#BCD3EE"/><rect x="330" y="778" width="536" height="136" rx="20" fill="#241E19"/><rect x="366" y="812" width="92" height="52" rx="10" fill="#FBF6EA"/><rect x="738" y="812" width="92" height="52" rx="10" fill="#FBF6EA"/><rect x="534" y="846" width="128" height="46" rx="8" fill="#15100E"/><rect x="368" y="892" width="112" height="92" rx="16" fill="#15100E"/><rect x="716" y="892" width="112" height="92" rx="16" fill="#15100E"/></g></g></svg>

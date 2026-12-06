@@ -1,0 +1,6 @@
+-- 알림 종류 제약을 enum 과 맞춘다. 빠진 CALENDAR_RECONNECT 때문에 캘린더 만료 처리가 통째로 롤백됐다
+ALTER TABLE notifications DROP CONSTRAINT IF EXISTS notifications_type_check;
+ALTER TABLE notifications ADD CONSTRAINT notifications_type_check CHECK (type IN (
+    'AI_INTERVENTION', 'AI_REPORT', 'CHECKIN_CREATED', 'CHECKIN_STATUS', 'CHECKIN_REMINDER', 'CREW_ACTIVITY', 'COMMENT',
+    'REACTION', 'GOAL_CREATED', 'CREW_CREATED', 'COURSE_DESIGNED', 'SYSTEM', 'CALENDAR_RECONNECT'
+));

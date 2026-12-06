@@ -1,0 +1,59 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>CheckInClub 앱 아이콘</title>
+<style>
+ :root{--bg:#fafafa;--fg:#1c1c1e;--mut:#8a8a8e;--line:#e6e6e6}
+ @media (prefers-color-scheme:dark){:root{--bg:#141416;--fg:#f2f2f4;--line:#2a2a2e}}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--fg);padding:36px 40px 60px;
+      font:14px/1.6 -apple-system,"Apple SD Gothic Neo",sans-serif}
+ h1{font-size:20px;margin:0 0 4px}.sub{color:var(--mut);font-size:13px;margin-bottom:30px}
+ h2{font-size:14px;margin:32px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+ .row{display:flex;gap:26px;align-items:flex-end;flex-wrap:wrap}
+ .s{display:flex;flex-direction:column;align-items:center;gap:8px}
+ .lab{font-size:11px;color:var(--mut)}
+ img.p{display:block;border-radius:22%;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+ .mask,.sq{width:132px;height:132px;overflow:hidden;position:relative;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+ .mask{border-radius:50%}.sq{border-radius:24%}
+ .mask img,.sq img{position:absolute;inset:0;width:132px;height:132px}
+ .dark{background:#0e0e10;padding:20px;border-radius:18px;display:flex;gap:22px;align-items:center}
+ .light{background:#fff;padding:20px;border-radius:18px;display:flex;gap:22px;align-items:center;
+        box-shadow:inset 0 0 0 1px var(--line)}
+ code{font:12px ui-monospace,monospace;color:var(--mut)}
+</style></head><body>
+<h1>CheckInClub 앱 아이콘</h1>
+<div class="sub">기울인 체커 깃발 + 앞으로 달려오는 자동차 · <code>docs/design/design_newver.md</code> 토큰</div>
+
+<h2>실제 표시 크기</h2>
+<div class="row">
+ <div class="s"><img class="p" src="ios/icon-1024.png" width="180"><div class="lab">180 · 홈</div></div>
+ <div class="s"><img class="p" src="web/pwa-192.png" width="120"><div class="lab">120</div></div>
+ <div class="s"><img class="p" src="web/pwa-192.png" width="87"><div class="lab">87 · 설정</div></div>
+ <div class="s"><img class="p" src="web/pwa-192.png" width="60"><div class="lab">60 · 검색</div></div>
+ <div class="s"><img class="p" src="web/favicon-48.png" width="48"><div class="lab">48</div></div>
+ <div class="s"><img class="p" src="web/favicon-32.png" width="32"><div class="lab">32 · 탭</div></div>
+ <div class="s"><img class="p" src="web/favicon-16.png" width="16"><div class="lab">16</div></div>
+</div>
+
+<h2>배경 대비</h2>
+<div class="row">
+ <div class="s"><div class="light"><img class="p" src="ios/icon-1024.png" width="76">
+   <img class="p" src="web/pwa-192.png" width="52"><img class="p" src="web/favicon-48.png" width="32"></div>
+   <div class="lab">밝은 배경</div></div>
+ <div class="s"><div class="dark"><img class="p" src="ios/icon-1024.png" width="76">
+   <img class="p" src="web/pwa-192.png" width="52"><img class="p" src="web/favicon-48.png" width="32"></div>
+   <div class="lab">어두운 배경</div></div>
+</div>
+
+<h2>Android 어댑티브 — 런처 마스크 적용</h2>
+<div class="row">
+ <div class="s"><div class="mask"><img src="android/adaptive-background.png"><img src="android/adaptive-foreground.png"></div><div class="lab">원형</div></div>
+ <div class="s"><div class="sq"><img src="android/adaptive-background.png"><img src="android/adaptive-foreground.png"></div><div class="lab">스쿼클</div></div>
+ <div class="s"><div class="mask" style="background:#111"><img src="android/adaptive-monochrome.png" style="filter:invert(1)"></div><div class="lab">모노크롬</div></div>
+</div>
+
+<h2>스토어 제출용</h2>
+<div class="row">
+ <div class="s"><img class="p" src="ios/icon-1024.png" width="220"><div class="lab">iOS 1024</div></div>
+ <div class="s"><img class="p" src="android/playstore-512.png" width="160"><div class="lab">Android 512</div></div>
+</div>
+</body></html>

@@ -1,0 +1,11 @@
+.env
+.env.*
+**/google-services.json
+**/*.jks
+**/*.p12
+**/*.pem
+**/node_modules/
+**/.next/
+**/build/
+**/.gradle/
+!**/.env.example
