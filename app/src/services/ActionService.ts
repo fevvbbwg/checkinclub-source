@@ -36,7 +36,7 @@ const actionService = {
         const response = await apiClient.post(
             `/actions/${goalId}/actions/generate-candidates`,
             null,
-            userContext ? { params: { userContext } } : undefined
+            { params: userContext ? { userContext } : undefined, timeout: 120000 }
         );
         return response.data.data;
     },

@@ -16,6 +16,7 @@ import com.checkinclub.checkinclub_back.domain.personal.calendar.service.Calenda
 import com.checkinclub.checkinclub_back.domain.personal.userContext.service.UserContextService;
 import com.checkinclub.checkinclub_back.domain.personal.checkin.dto.response.CheckInHistoryResponse;
 import com.checkinclub.checkinclub_back.domain.personal.checkin.repository.CheckInRepository;
+import com.checkinclub.checkinclub_back.domain.personal.checkin.service.DailyCheckinTaskService;
 import com.checkinclub.checkinclub_back.domain.personal.goal.entity.Goal;
 import com.checkinclub.checkinclub_back.domain.personal.goal.repository.GoalRepository;
 import com.checkinclub.checkinclub_back.domain.port.LlmPort;
@@ -31,6 +32,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDate;
+import java.time.ZoneId;
 import com.checkinclub.checkinclub_back.domain.ai.brain.ContextBundle;
 import com.checkinclub.checkinclub_back.domain.ai.coach.design.GoalDesignBrain;
 
@@ -56,6 +58,7 @@ public class ActionService {
     private final GoalRepository goalRepository;
     private final CheckInRepository checkInRepository;
     private final com.checkinclub.checkinclub_back.domain.personal.checkin.repository.DailyCheckinTaskRepository dailyCheckinTaskRepository;
+    private final DailyCheckinTaskService dailyCheckinTaskService;
     private final ObjectMapper objectMapper;
     private final LlmPort aiService;
     private final com.checkinclub.checkinclub_back.domain.personal.notification.service.NotificationCommandService notificationCommandService;
@@ -391,7 +394,7 @@ public class ActionService {
                 .collect(Collectors.toList());
     }
 
-    @Transactional(readOnly = true)
+    @Transactional
     public ActionDetailResponse getActionDetail(Long actionId, Long userId) {
         Action action = actionRepository.findById(actionId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "액션을 찾을 수 없어요"));
@@ -400,13 +403,16 @@ public class ActionService {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "접근 권한이 없어요");
         }
 
+        dailyCheckinTaskService.createTodayTasksForUser(userId);
+        LocalDate todayKst = LocalDate.now(ZoneId.of("Asia/Seoul"));
+
         boolean isDoneToday = checkInRepository
-                .findByActionIdAndUserIdAndCheckinDate(actionId, userId, LocalDate.now())
+                .findByActionIdAndUserIdAndCheckinDate(actionId, userId, todayKst)
                 .isPresent();
 
         // 체크인은 할 일(task) 단위다 — 오늘 이 액션에 남은 할 일을 찾아 앱이 그 ID 로 체크인하게 한다
         Long todayTaskId = dailyCheckinTaskRepository
-                .findAllByActionIdAndUserIdAndTaskDate(actionId, userId, LocalDate.now())
+                .findAllByActionIdAndUserIdAndTaskDate(actionId, userId, todayKst)
                 .stream()
                 .filter(t -> !t.isCompleted())
                 .map(t -> t.getId())

@@ -10,6 +10,7 @@ import com.checkinclub.checkinclub_back.domain.personal.action.entity.Action;
 import com.checkinclub.checkinclub_back.domain.personal.action.repository.ActionRepository;
 import com.checkinclub.checkinclub_back.domain.personal.checkin.repository.CheckInRepository;
 import com.checkinclub.checkinclub_back.domain.personal.checkin.repository.DailyCheckinTaskRepository;
+import com.checkinclub.checkinclub_back.domain.personal.checkin.service.DailyCheckinTaskService;
 import com.checkinclub.checkinclub_back.domain.personal.calendar.service.CalendarScheduleService;
 import com.checkinclub.checkinclub_back.domain.personal.notification.service.NotificationCommandService;
 import com.checkinclub.checkinclub_back.domain.personal.userContext.service.UserContextService;
@@ -34,6 +35,7 @@ class ActionCalendarPromptTest {
     @Mock GoalRepository goals;
     @Mock CheckInRepository checkins;
     @Mock DailyCheckinTaskRepository dailyTasks;
+    @Mock DailyCheckinTaskService dailyTaskService;
     @Mock OllamaAIService ai;
     @Mock NotificationCommandService notifications;
     @Mock UserContextService context;
@@ -42,7 +44,7 @@ class ActionCalendarPromptTest {
     ActionService service;
 
     @BeforeEach void setup() {
-        service = new ActionService(actions, goals, checkins, dailyTasks, new ObjectMapper(), ai, notifications, context, calendar, brain);
+        service = new ActionService(actions, goals, checkins, dailyTasks, dailyTaskService, new ObjectMapper(), ai, notifications, context, calendar, brain);
         Goal goal = Goal.builder().id(1L).user(User.builder().id(2L).nickname("test").build())
                 .title("Read").goalType(GoalType.TYPE_D).startDate(LocalDate.now())
                 .targetDate(LocalDate.now().plusDays(7)).build();
